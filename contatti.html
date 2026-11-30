@@ -2,50 +2,245 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dormia - Contatti</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #ffffff;
+            background: linear-gradient(135deg, #2e2b3f 0%, #4b3d5c 45%, #8c5a6c 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: rgba(25, 22, 36, 0.85);
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .brand h1 {
+            font-size: 2rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .brand p {
+            font-size: 0.9rem;
+            color: #e2b8c3;
+            font-style: italic;
+        }
+
+        nav {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover, nav a.attivo {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .pannello {
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            display: inline-block;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #f4d3dc;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: #f2f2f2;
+        }
+
+        .contenitore-contatti {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .modulo-contatti {
+            flex: 2 1 400px;
+        }
+
+        .info-contatti {
+            flex: 1 1 250px;
+            background-color: rgba(25, 22, 36, 0.5);
+            padding: 1.5rem;
+            border-radius: 6px;
+            border-left: 4px solid #e37b7c;
+        }
+
+        .info-contatti ul {
+            list-style: none;
+        }
+
+        .info-contatti li {
+            margin-bottom: 1rem;
+        }
+
+        .info-contatti strong {
+            color: #f4d3dc;
+            display: block;
+        }
+
+        .campo-form {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.18);
+        }
+
+        button {
+            padding: 0.8rem 1.8rem;
+            background-color: #ffffff;
+            color: #2e2b3f;
+            border: none;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            margin-top: 4rem;
+        }
+    </style>
 </head>
 <body>
     <header>
-        <h1>Dormia</h1>
+        <div class="brand">
+            <h1>Dormia</h1>
+            <p>Il tuo rifugio di benessere, ogni notte.</p>
+        </div>
         <nav>
-            <a href="index.html">Home</a> | 
-            <a href="chi-siamo.html">Chi siamo</a> | 
-            <a href="prodotti.html">Prodotti/Servizi</a> | 
-            <a href="contatti.html">Contatti</a>
+            <a href="index.html">Home</a>
+            <a href="chi-siamo.html">Chi siamo</a>
+            <a href="prodotti.html">Prodotti/Servizi</a>
+            <a href="contatti.html" class="attivo">Contatti</a>
         </nav>
     </header>
-    <hr>
 
     <main>
-        <h2>Contattaci</h2>
-        <p>Hai bisogno di supporto o desideri prenotare una consulenza del sonno? Il nostro team è a tua disposizione.</p>
+        <section class="pannello">
+            <h2>Contattaci</h2>
+            <p>Hai bisogno di supporto o desideri prenotare una consulenza del sonno? Il nostro team è a tua disposizione.</p>
 
-        <ul>
-            <li><strong>Email:</strong> assistenza@dormia.it</li>
-            <li><strong>Telefono:</strong> +39 02 1234567</li>
-            <li><strong>Showroom fisici:</strong> Visita i nostri spazi selezionati per provare di persona i nostri sistemi letto.</li>
-        </ul>
+            <div class="contenitore-contatti">
+                <div class="modulo-contatti">
+                    <h3>Inviaci un messaggio</h3>
+                    <form>
+                        <div class="campo-form">
+                            <label for="nome">Nome:</label>
+                            <input type="text" id="nome" name="nome" required>
+                        </div>
+                        <div class="campo-form">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="campo-form">
+                            <label for="messaggio">Messaggio:</label>
+                            <textarea id="messaggio" name="messaggio" rows="4" required></textarea>
+                        </div>
+                        <button type="submit">Invia richiesta</button>
+                    </form>
+                </div>
 
-        <h3>Inviaci un messaggio</h3>
-        <form>
-            <p>
-                <label for="nome">Nome:</label><br>
-                <input type="text" id="nome" name="nome">
-            </p>
-            <p>
-                <label for="email">Email:</label><br>
-                <input type="email" id="email" name="email">
-            </p>
-            <p>
-                <label for="messaggio">Messaggio:</label><br>
-                <textarea id="messaggio" name="messaggio" rows="4" cols="30"></textarea>
-            </p>
-            <p>
-                <button type="submit">Invia richiesta</button>
-            </p>
-        </form>
+                <div class="info-contatti">
+                    <h3>I nostri recapiti</h3>
+                    <ul>
+                        <li>
+                            <strong>Email:</strong>
+                            assistenza@dormia.it
+                        </li>
+                        <li>
+                            <strong>Telefono:</strong>
+                            +39 02 1234567
+                        </li>
+                        <li>
+                            <strong>Showroom fisici:</strong>
+                            Visita i nostri spazi selezionati per provare di persona i nostri sistemi letto.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
     </main>
-    <hr>
 
     <footer>
         <p>&copy; 2026 Dormia. Tutti i diritti riservati.</p>
